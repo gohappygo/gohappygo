@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import i18n from '~/i18n';
 import { notificationService, type Notification } from '~/services/notificationService';
+import { getNotificationText } from '~/utils/notificationText';
 
 function formatTimeAgo(dateString: string, t: any): string {
   const date = new Date(dateString);
@@ -654,13 +655,13 @@ export default function NotificationPopover({
                         <h4
                           className={`text-xs font-semibold ${!n.isRead ? 'text-gray-900' : 'text-gray-700'} line-clamp-1`}
                         >
-                          {n.title === 'Alert Created Successfully' ? t('announcements.alertCreated') : n.title}
+                          {getNotificationText(n, t).title}
                         </h4>
                         {!n.isRead && (
                           <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-600 mt-1"></span>
                         )}
                       </div>
-                      <p className="text-xs text-gray-600 line-clamp-2 mb-1.5">{n.message}</p>
+                      <p className="text-xs text-gray-600 line-clamp-2 mb-1.5">{getNotificationText(n, t).message}</p>
                       <div className="flex items-center gap-1.5 text-[10px] text-gray-400">
                         <svg
                           className="w-3 h-3"

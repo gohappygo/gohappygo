@@ -5,6 +5,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { signInWithPopup } from 'firebase/auth';
 import { useAuth } from '~/hooks/useAuth';
+import { getLocalizedApiMessage } from '~/utils/apiError';
 import CountryComboBox, {
   type Country,
   STRIPE_COUNTRIES,
@@ -222,8 +223,8 @@ const message = err.response?.data?.message;
         } else {
           setError('Session introuvable apres verification. Reconnectez-vous puis completez le profil.');
         }
-      } catch (err: any) {
-        setError(err.message || t('dialogs.register.error.invalidCode'));
+      } catch (err) {
+        setError(getLocalizedApiMessage(err) || t('dialogs.register.error.invalidCode'));
       } finally {
         setSubmitting(false);
       }

@@ -79,9 +79,15 @@ function CheckoutForm({
       }
     } catch (err: any) {
       // En cas d'erreur, afficher le message et ne PAS appeler onSuccess
-      setError(t(/your card was declined|card_declined/i.test(String(err?.message))
-        ? 'dialogs.booking.errors.cardDeclined'
-        : 'dialogs.booking.errors.generic'));
+      // err.message is already translated when the backend sent a known error code
+      const originalMessage = String(err?.originalMessage ?? err?.message);
+      setError(
+        /your card was declined|card_declined/i.test(originalMessage)
+          ? t('dialogs.booking.errors.cardDeclined')
+          : err?.originalMessage !== undefined
+            ? err.message
+            : t('dialogs.booking.errors.generic')
+      );
       setIsSubmitting(false);
       // Ne pas appeler onSuccess ici
     }

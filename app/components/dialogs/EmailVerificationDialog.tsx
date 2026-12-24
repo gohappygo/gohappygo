@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getLocalizedApiMessage } from '~/utils/apiError';
 import { useAuth } from '~/hooks/useAuth';
 
 export default function EmailVerificationDialog({
@@ -107,7 +108,7 @@ export default function EmailVerificationDialog({
       await authenticate();
       setTimeout(() => onClose(), 900);
     } catch (err: any) {
-      setError(err?.message || t('dialogs.emailVerification.errors.invalidCode'));
+      setError(getLocalizedApiMessage(err) || t('dialogs.emailVerification.errors.invalidCode'));
     } finally {
       setSubmitting(false);
     }

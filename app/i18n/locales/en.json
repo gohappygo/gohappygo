@@ -1,4 +1,294 @@
 {
+  "apiErrors": {
+    "REVIEW_ALREADY_EXISTS": "You have already reviewed this booking.",
+    "REVIEW_NOT_FOUND": "Review not found.",
+    "REVIEW_UNAUTHORIZED": "You are not allowed to perform this action on this review.",
+    "REVIEW_EDIT_TIME_EXPIRED": "The 24-hour window to edit your review has expired.",
+    "REVIEW_MODERATOR_CANNOT_EDIT_RATING": "A moderator cannot change the rating of a review.",
+    "REVIEW_INVALID_FILTER_COMBINATION": "These review filters cannot be combined.",
+    "REQUEST_NOT_FOUND": "Booking not found.",
+    "REQUEST_NOT_COMPLETED": "This booking is not completed yet.",
+    "REQUEST_NOT_LINKED": "You cannot perform this action on this booking.",
+    "REQUEST_UNAUTHORIZED": "You are not allowed to perform this action on this booking.",
+    "REQUEST_ALREADY_ACCEPTED": "This booking has already been accepted.",
+    "REQUEST_CANNOT_BE_ACCEPTED": "This booking can no longer be accepted.",
+    "REQUEST_CANNOT_BE_REJECTED": "This booking is already accepted or in progress and can no longer be declined. Cancel your listing to refund all related bookings.",
+    "REQUEST_IN_ACCEPTED_OR_NEGOCIATING_STATUS": "You cannot delete your account while a booking is in progress.",
+    "REQUEST_STATUS_NOT_FOUND": "Booking status not found. Please try again later.",
+    "REQUEST_NOT_IN_ACCEPTED_STATUS": "This action is only possible for an accepted booking.",
+    "REQUEST_PARTIAL_REQUEST_NOT_ALLOWED": "This trip must be booked for the full weight offered.",
+    "REQUEST_ALREADY_AUTOMATICALLY_ACCEPTED": "This instant booking has already been accepted automatically.",
+    "REQUEST_OWN_TRAVEL": "You cannot book your own trip.",
+    "REQUEST_NOT_AWAITING_PAYMENT": "This booking is not awaiting payment.",
+    "REQUEST_NOT_PROOF_DEADLINE_MISSED": "The selfie deadline has not been missed for this booking.",
+    "REQUEST_NOT_CANCELLATION_DISPUTED": "This booking's cancellation is not under dispute.",
+    "REQUEST_ALREADY_RESOLVED": "This dispute has already been resolved by our team.",
+    "USER_NOT_VERIFIED": "Your account is not verified. Verify your identity to continue.",
+    "USER_NOT_FOUND": "User not found.",
+    "USER_NOT_AUTHORIZED": "You are not allowed to perform this action.",
+    "USER_NOT_COMPLETED": "Complete your profile to continue.",
+    "USER_NOT_LINKED": "Your account is not linked to this item.",
+    "USER_UNAUTHORIZED": "You are not allowed to perform this action.",
+    "USER_PROFILE_NAME_LOCKED_AFTER_VERIFICATION": "Your first and last name cannot be changed after identity verification.",
+    "USER_PROFILE_PHONE_LOCKED_AFTER_VERIFICATION": "Your phone number cannot be changed after identity verification.",
+    "KYC_VALID_PHONE_REQUIRED": "Add a valid phone number to your profile before verifying your identity.",
+    "KYC_UNDER_REVIEW": "Your identity verification is under review. You will be notified of the result.",
+    "AUTH_INVALID_CREDENTIALS": "Incorrect credentials or account does not exist.",
+    "AUTH_INVALID_CREDENTIALS_OR_ACCOUNT_NOT_EXISTS": "Incorrect credentials or account does not exist.",
+    "AUTH_ACCOUNT_NOT_VERIFIED": "Your account is not verified yet.",
+    "AUTH_ACCOUNT_SUSPENDED": "Your account is suspended. Please contact support.",
+    "AUTH_ACCOUNT_ALREADY_EXISTS": "This email or phone number is already in use.",
+    "AUTH_ACCOUNT_NOT_AUTHORIZED": "Your account is not allowed to perform this action.",
+    "AUTH_ACCOUNT_NOT_FOUND": "No account found.",
+    "AUTH_TOKEN_EXPIRED": "Your session has expired. Please log in again.",
+    "AUTH_TOKEN_INVALID": "Your session is no longer valid. Please log in again.",
+    "AUTH_TOKEN_NOT_AUTHORIZED": "Your session does not allow this action. Please log in again.",
+    "AUTH_INVALID_REFRESH_TOKEN": "Your session is no longer valid. Please log in again.",
+    "AUTH_INVALID_TOKEN_TYPE": "Your session is no longer valid. Please log in again.",
+    "AUTH_THROTTLE": "Too many attempts. Please try again in 1 minute.",
+    "AUTH_INVALID_VERIFICATION_CODE": "Invalid or expired verification code.",
+    "AUTH_INVALID_EMAIL_VERIFICATION_CODE": "The email verification code is incorrect.",
+    "ACCOUNT_ALREADY_DELETED": "This account is already deleted.",
+    "ACCOUNT_DELETION_EMAIL_MISMATCH": "The confirmation email does not match your account email.",
+    "ACCOUNT_DELETION_PENDING_CANCELLATION": "You cannot delete your account while a cancellation is awaiting confirmation.",
+    "ACCOUNT_DELETION_CANCELLATION_DISPUTED": "You cannot delete your account while a cancellation is under dispute.",
+    "ACCOUNT_DELETION_PENDING_PAYOUTS": "You cannot delete your account while payments or payouts are pending.",
+    "TRAVEL_NOT_FOUND": "Trip not found.",
+    "TRAVEL_NOT_COMPLETED": "This trip is not completed yet.",
+    "TRAVEL_NOT_LINKED": "This trip is not linked to this booking.",
+    "TRAVEL_UNAUTHORIZED": "You can only edit or cancel your own trips.",
+    "TRAVEL_ALREADY_EXISTS": "You have already published an active listing for this flight or route on this date.",
+    "TRAVEL_CANNOT_BE_UPDATED": "This trip can no longer be edited.",
+    "TRAVEL_CANNOT_BE_DELETED": "This trip cannot be cancelled or already is.",
+    "TRAVEL_ALREADY_CANCELLED": "This trip is already cancelled.",
+    "TRAVEL_NOT_ACTIVE": "This trip is no longer available.",
+    "TRAVEL_DATE_PASSED": "This trip has already departed and can no longer be booked.",
+    "ALERT_NOT_FOUND": "Alert not found or already deleted.",
+    "INSUFFICIENT_WEIGHT_AVAILABLE": "There is not enough weight available on this trip.",
+    "INSUFFICIENT_WEIGHT_AVAILABLE_IN_TRAVEL": "There is not enough weight available on this trip.",
+    "DEMAND_NOT_FOUND": "Travel request not found.",
+    "DEMAND_NOT_COMPLETED": "This travel request is not completed yet.",
+    "DEMAND_NOT_LINKED": "This travel request is not linked to this booking.",
+    "DEMAND_UNAUTHORIZED": "You can only edit or cancel your own travel requests.",
+    "DEMAND_ALREADY_EXISTS": "You have already published an active travel request for this flight or route on this date.",
+    "DEMAND_CANNOT_BE_UPDATED": "This travel request can no longer be edited.",
+    "DEMAND_CANNOT_BE_DELETED": "This travel request cannot be cancelled.",
+    "DEMAND_ALREADY_CANCELLED": "This travel request is already cancelled.",
+    "BOOKMARK_ALREADY_EXISTS": "This listing is already in your favorites.",
+    "BOOKMARK_OWN_TRAVEL": "You cannot add your own trip to your favorites.",
+    "BOOKMARK_OWN_DEMAND": "You cannot add your own travel request to your favorites.",
+    "BOOKMARK_INACTIVE_TRAVEL": "This trip is no longer active and cannot be added to favorites.",
+    "BOOKMARK_INACTIVE_DEMAND": "This travel request is no longer active and cannot be added to favorites.",
+    "BOOKMARK_TRAVEL_ID_REQUIRED": "No trip selected.",
+    "BOOKMARK_DEMAND_ID_REQUIRED": "No travel request selected.",
+    "SUPPORT_REQUEST_NOT_FOUND": "Support request not found.",
+    "SUPPORT_REQUEST_UNAUTHORIZED": "You can only access your own support requests.",
+    "SUPPORT_REQUEST_ALREADY_CLOSED": "This support request is already closed.",
+    "SUPPORT_REQUEST_CANNOT_RESPOND": "You cannot reply to this support request.",
+    "SUPPORT_OPERATOR_REQUIRED": "This action is restricted to the support team.",
+    "SUPPORT_LOG_NOT_FOUND": "Support message not found.",
+    "PLATFORM_PRICING_NOT_FOUND": "Pricing not found.",
+    "PLATFORM_PRICING_OVERLAP": "This pricing range overlaps another one.",
+    "PLATFORM_PRICING_INVALID_RANGE": "Invalid pricing range.",
+    "PLATFORM_PRICING_TIER_NOT_FOUND": "No pricing tier matches this amount.",
+    "AIRPORT_NOT_FOUND": "Airport not found.",
+    "AIRPORT_ALREADY_EXISTS": "This airport already exists.",
+    "AIRLINE_NOT_FOUND": "Airline not found.",
+    "VALIDATION_ERROR": "Some information is invalid. Please check your input.",
+    "INTERNAL_ERROR": "Something went wrong. Please try again later.",
+    "FAILED_TO_UPLOAD_FILES": "Unable to upload the files. Check their format (JPEG, PNG, WebP) and size.",
+    "FILE_NOT_FOUND": "File not found.",
+    "FILE_SIZE_EXCEEDED": "The file is too large.",
+    "FILE_TYPE_NOT_ALLOWED": "Only JPEG, PNG and WebP images are allowed.",
+    "FILE_EMPTY_OR_CORRUPTED": "The file is empty or corrupted.",
+    "FILE_MISMATCHED_NUMBERS_OF_FILES_AND_PURPOSES": "The number of files sent is incorrect.",
+    "PAYMENT_CARD_DECLINED": "Your card was declined.",
+    "PAYMENT_INSUFFICIENT_FUNDS": "Your card has insufficient funds.",
+    "PAYMENT_CARD_EXPIRED": "Your card has expired.",
+    "PAYMENT_INVALID_CARD": "Your card details are invalid.",
+    "PAYMENT_PROCESSING_FAILED": "The payment could not be processed. Please try again.",
+    "PAYMENT_REQUIRES_ACTION": "Your bank requires 3D Secure authentication, but it could not be started. No payment was confirmed. Try another card.",
+    "PAYMENT_INTENT_INVALID": "This payment is not valid. Please start again.",
+    "PAYMENT_INTENT_ALREADY_USED": "This payment has already been used.",
+    "PAYMENT_NOT_COMPLETED": "The payment is not completed.",
+    "MEETING_PROOF_REQUIRED": "The selfie together is required before confirming reception.",
+    "MEETING_PROOF_ALREADY_EXISTS": "The selfie has already been sent for this booking.",
+    "MEETING_PROOF_UPLOAD_WINDOW_CLOSED": "The time window to send the selfie has closed.",
+    "MEETING_PROOF_UPLOAD_TOO_EARLY": "The selfie cannot be sent before the travel date.",
+    "MEETING_PROOF_NOT_FOUND": "Selfie not found.",
+    "SETTLE_ACTION_INVALID": "This settlement action is not valid.",
+    "MESSAGE_UNAUTHORIZED": "You are not allowed to send this message.",
+    "NOTIFICATION_UNAUTHORIZED": "You can only manage your own notifications.",
+    "NOTIFICATION_NOT_FOUND": "Notification not found.",
+    "BOOKMARK_NOT_FOUND": "Favorite not found.",
+    "CURRENCY_ALREADY_EXISTS": "This currency already exists.",
+    "TRANSACTION_NOT_FOUND": "Transaction not found.",
+    "TRANSACTION_NOT_COMPLETED": "Transaction not completed.",
+    "TRANSACTION_NOT_LINKED": "Transaction not linked to your account.",
+    "TRANSACTION_UNAUTHORIZED": "You are not allowed to perform this action.",
+    "MESSAGE_NOT_FOUND": "Message not found.",
+    "MESSAGE_NOT_COMPLETED": "Message not completed.",
+    "MESSAGE_NOT_LINKED": "Message not linked to your account.",
+    "ROLE_NOT_FOUND": "Role not found.",
+    "ROLE_NOT_COMPLETED": "Role not completed.",
+    "ROLE_NOT_LINKED": "Role not linked to your account.",
+    "ROLE_UNAUTHORIZED": "You are not allowed to perform this action.",
+    "BOOKMARK_NOT_COMPLETED": "Favorite not completed.",
+    "BOOKMARK_NOT_LINKED": "Favorite not linked to your account.",
+    "BOOKMARK_UNAUTHORIZED": "You are not allowed to perform this action.",
+    "CURRENCY_NOT_FOUND": "Currency not found.",
+    "CURRENCY_NOT_COMPLETED": "Currency not completed.",
+    "CURRENCY_NOT_LINKED": "Currency not linked to your account.",
+    "CURRENCY_UNAUTHORIZED": "You are not allowed to perform this action.",
+    "QUOTE_NOT_FOUND": "Quote not found.",
+    "QUOTE_NOT_COMPLETED": "Quote not completed.",
+    "QUOTE_NOT_LINKED": "Quote not linked to your account.",
+    "QUOTE_UNAUTHORIZED": "You are not allowed to perform this action.",
+    "EMAIL_VERIFICATION_NOT_FOUND": "Email verification not found.",
+    "EMAIL_VERIFICATION_NOT_COMPLETED": "Email verification not completed.",
+    "EMAIL_VERIFICATION_NOT_LINKED": "Email verification not linked to your account.",
+    "EMAIL_VERIFICATION_UNAUTHORIZED": "You are not allowed to perform this action.",
+    "details": {
+      "cancellationPending": "The cancellation is already awaiting confirmation. Please wait for the seller's response.",
+      "cancellationHandled": "This cancellation has already been confirmed or disputed.",
+      "cancellationNotPending": "No cancellation is awaiting confirmation.",
+      "requestCompleted": "A completed booking can no longer be cancelled.",
+      "requestSettled": "This booking has already been settled by our team.",
+      "requestCancelled": "This booking is already cancelled.",
+      "requestRejected": "This booking is already declined.",
+      "completeTooEarly": "You cannot confirm reception before the travel date.",
+      "sameAirports": "Departure and arrival airports must be different.",
+      "datePast": "The travel date cannot be in the past.",
+      "resetCode": "Invalid, expired or already used reset code.",
+      "emailUsed": "This email is already in use.",
+      "phoneUsed": "This phone number is already in use.",
+      "registrationDone": "Your registration is already completed.",
+      "phoneCode": "Invalid or expired phone verification code.",
+      "paymentMethodRequired": "A payment method is required.",
+      "ownAnnouncement": "You cannot send a message to your own listing.",
+      "weightAllocated": "The total weight cannot be lower than the weight already booked.",
+      "weightShared": "This trip already has several bookings: the weight must remain shared.",
+      "weightLeft": "Only {{value}} kg left on this trip."
+    }
+  },
+  "notificationTexts": {
+    "requestReceived": {
+      "title": "New booking request",
+      "message": "A buyer sent a booking request on your listing."
+    },
+    "requestAcceptedByYou": {
+      "title": "You accepted a booking",
+      "message": "You confirmed the booking."
+    },
+    "requestAccepted": {
+      "title": "Booking accepted",
+      "message": "Your booking was accepted by the seller."
+    },
+    "requestCancelled": {
+      "title": "Booking cancelled",
+      "message": "One of your bookings was cancelled."
+    },
+    "requestRejected": {
+      "title": "Booking declined",
+      "message": "Your booking was declined by the seller."
+    },
+    "requestRejectedByYou": {
+      "title": "You declined a booking",
+      "message": "You declined the buyer's request."
+    },
+    "requestCompleted": {
+      "title": "Booking completed",
+      "message": "Your booking is complete."
+    },
+    "requestDelivered": {
+      "title": "Baggage delivered",
+      "message": "The baggage for your booking was delivered."
+    },
+    "travelCancelledBuyer": {
+      "title": "Trip cancelled",
+      "message": "The traveler cancelled their trip. Your booking is cancelled and a refund is being processed."
+    },
+    "travelCancelled": {
+      "title": "Trip cancelled",
+      "message": "Your trip listing has been cancelled."
+    },
+    "reviewReceived": {
+      "title": "New review received",
+      "message": "You received a new review."
+    },
+    "messageReceived": {
+      "title": "New message",
+      "message": "You have a new message about your booking."
+    },
+    "demandPublished": {
+      "title": "Travel request published",
+      "message": "Your travel request is now live."
+    },
+    "travelPublished": {
+      "title": "Trip published",
+      "message": "Your trip listing is now live."
+    },
+    "demandMatched": {
+      "title": "A request matches your alert",
+      "message": "A new travel request matches your alert."
+    },
+    "travelMatched": {
+      "title": "A trip matches your alert",
+      "message": "A new trip matches your alert."
+    },
+    "paymentReceived": {
+      "title": "Payment received",
+      "message": "You received a payment."
+    },
+    "paymentCompleted": {
+      "title": "Payment completed",
+      "message": "Your payment was completed."
+    },
+    "transactionCreated": {
+      "title": "New transaction",
+      "message": "A new transaction was created."
+    },
+    "accountVerified": {
+      "title": "Account verified",
+      "message": "Your account has been verified."
+    },
+    "accountVerificationFailed": {
+      "title": "Verification failed",
+      "message": "Your account verification failed."
+    },
+    "documentsReceived": {
+      "title": "Documents received",
+      "message": "We received your verification documents."
+    },
+    "alertCreated": {
+      "title": "Alert created successfully",
+      "message": "Your alert was created successfully."
+    },
+    "cancellationRequired": {
+      "title": "Action required: cancellation",
+      "message": "A buyer requested to cancel after travel. Confirm or dispute it."
+    },
+    "cancellationPending": {
+      "title": "Cancellation submitted",
+      "message": "Waiting for the seller to confirm."
+    },
+    "cancellationConfirmed": {
+      "title": "Cancellation confirmed",
+      "message": "Your cancellation was approved. The refund is in progress."
+    },
+    "cancellationAutoApproved": {
+      "title": "Cancellation automatically approved",
+      "message": "The seller did not respond in time. Your refund is being processed."
+    },
+    "requestAutoCancelled": {
+      "title": "Booking auto-cancelled",
+      "message": "The cancellation was approved after no response. The buyer is being refunded."
+    },
+    "cancellationDisputed": {
+      "title": "Cancellation disputed",
+      "message": "The cancellation was disputed. Our team will review it."
+    }
+  },
   "announcements": {
     "alertCreated": "Alert created successfully",
     "card": {
@@ -930,6 +1220,7 @@
         "oversizeWeight": "The requested weight ({{kilos}}kg) exceeds the available capacity ({{available}}kg).",
         "ownAnnounce": "Your travel",
         "pastTravel": "Travel already completed",
+        "unavailableTravel": "This trip is no longer available to book",
         "pricing": {
           "axaOffered": "Free!",
           "axaTitle": "International Legal Protection Insurance",
@@ -1579,7 +1870,11 @@
         "cta": "Delete my account",
         "description": "This action is irreversible. All your data will be permanently deleted.",
         "error": "Error while deleting the account",
-        "impossibleWithActiveTransactions": "Deletion impossible (active transactions)",
+        "impossibleWithActiveTransactions": "Deletion unavailable (active reservations)",
+        "activeTransactionsWarning": "Complete or cancel your active reservations before deleting your account.",
+        "checking": "Checking reservations…",
+        "checkFailed": "We couldn’t check your reservations. Try again before deleting your account.",
+        "retryCheck": "Check again",
         "submitting": "Deleting...",
         "success": "Account deleted successfully!",
         "title": "Account deletion"
@@ -1592,6 +1887,13 @@
       "newPasswordPlaceholder": "Enter your new password",
       "passwordUpdate": "Update password",
       "passwordUpdateError": "Error while changing password",
+      "passwordRules": "8 to 32 characters, including an uppercase letter, a lowercase letter, and a number.",
+      "currentPasswordIncorrect": "Your current password is incorrect.",
+      "passwordMustDiffer": "Choose a password different from your current password.",
+      "passwordValidation": {
+        "maxLength": "No more than 32 characters",
+        "firstCharacter": "Start with a letter, a number, or one of these characters: @ $ ! % * ? &"
+      },
       "passwordUpdateSuccess": "Password updated successfully!",
       "passwordUpdating": "Updating...",
       "phoneImmutable": "Your identity is verified: the phone number can no longer be changed.",
@@ -1644,12 +1946,16 @@
         }
       },
       "cancelReservationTitle": "Cancel the reservation?",
+      "declineReservationTitle": "Decline the booking request?",
+      "declineReservationBody": "The request will be declined and the booking will not be confirmed.",
+      "keepRequest": "Keep the request",
       "cancelTravelBody": "Are you sure you want to cancel this travel?",
       "cancelTravelTitle": "Cancel travel",
       "confirmCancel": "Yes, cancel",
       "connectionLost": "Connection lost. Attempting to reconnect...",
       "conversationsDesc": "Your conversations with travelers will appear here",
       "errorAccept": "Error accepting request",
+      "errorDecline": "Could not decline the booking request.",
       "errorCancel": "Error canceling reservation",
       "errorComplete": "Error completing request",
       "errorConfirmCancel": "Error confirming cancellation",

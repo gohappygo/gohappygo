@@ -6,6 +6,7 @@ import { getNotificationIcon } from '~/components/popovers/NotificationPopover';
 import { notificationService, type Notification } from '~/services/notificationService';
 import { useInfiniteScroll } from '~/hooks/useInfiniteScroll';
 import { useTranslation } from 'react-i18next';
+import { getNotificationText } from '~/utils/notificationText';
 
 function formatTimeAgo(dateString: string, t: any): string {
   const date = new Date(dateString);
@@ -287,15 +288,13 @@ export default function NotificationsPage() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-4 mb-2">
                             <h3 className="font-semibold text-gray-900">
-                              {notification.title === 'Alert Created Successfully'
-                                ? t('announcements.alertCreated')
-                                : notification.title}
+                              {getNotificationText(notification, t).title}
                             </h3>
                             <span className="text-xs text-gray-500 whitespace-nowrap">
                               {formatTimeAgo(notification.createdAt, t)}
                             </span>
                           </div>
-                          <p className="text-sm text-gray-600 mb-3">{notification.message}</p>
+                          <p className="text-sm text-gray-600 mb-3">{getNotificationText(notification, t).message}</p>
 
                           {/* Actions */}
                           <div className="flex items-center gap-3">

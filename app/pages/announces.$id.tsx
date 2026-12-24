@@ -22,6 +22,7 @@ import {
 import type { BookingCardData } from '~/components/dialogs/BookingDialog';
 import { calculatePricing, type PricingCalculationResponse } from '~/services/pricingService';
 import { addBookmark, removeBookmark, checkIfBookmarked } from '~/services/bookmarkService';
+import { isTravelUnavailable } from '~/utils/bookingAvailability';
 
 // Reviews are now fetched from the API
 
@@ -469,6 +470,7 @@ export default function AnnounceDetail() {
   })();
 
   const availableWeight = type === 'travel' ? listing.weightAvailable : listing.weight;
+  const travelUnavailable = type === 'travel' && isTravelUnavailable(listing.status, availableWeight);
 
   // Vérifier si l'annonce n'accepte qu'un seul voyageur pour tous les kilos
   const requiresAllKilos = type === 'travel' && !listing.isSharedWeight;
@@ -478,89 +480,25 @@ export default function AnnounceDetail() {
     hasInvalidKilosForSingleTraveler && kilos <= (availableWeight || 0);
   const shouldShowOverCapacityError = hasTouchedKilosInput && hasOverCapacityError;
   const shouldShowSingleTravelerWeightError = hasTouchedKilosInput && hasSingleTravelerWeightError;
+  const bookingDisabled = isOwnAnnounce || travelUnavailable || isPastTravelDate ||
+    !pricingData || !Number.isFinite(kilos) || kilos <= 0 || hasOverCapacityError ||
+    hasInvalidKilosForSingleTraveler;
 
   const handleBookingConfirm = async (cardData: BookingCardData) => {
-    if (!currentUser) {
-      setBookOpen(false);
-      showAlert(
-        t('pages.announceDetail.alerts.loginRequired'),
-        t('pages.announceDetail.alerts.loginToBook'),
-        'warning'
-      );
-      openRegister();
-      return;
+    if (!currentUser?.isVerified || type !== 'travel' || bookingDisabled) {
+      throw new Error(t('pages.announceDetail.booking.unavailableTravel'));
     }
 
-    if (type !== 'travel') {
-      setBookOpen(false);
-      setBookOpen(false);
-      showAlert(
-        t('pages.announceDetail.alerts.invalidType'),
-        t('pages.announceDetail.alerts.onlyTravelBooking'),
-        'error'
-      );
-      return;
-    }
-
-    if (kilos < 0) {
-      setBookOpen(false);
-      showAlert(
-        t('pages.announceDetail.alerts.invalidWeight'),
-        t('pages.announceDetail.alerts.enterValidWeight'),
-        'warning'
-      );
-      return;
-    }
-
-    if (kilos > (availableWeight || 0)) {
-      setBookOpen(false);
-      showAlert(
-        t('pages.announceDetail.alerts.insufficientCapacity'),
-        t('pages.announceDetail.alerts.capacityExceeded', {
-          weight: kilos,
-          available: availableWeight || 0,
-        }),
-        'warning'
-      );
-      return;
-    }
-
-    try {
-      const payload: CreateRequestToTravelPayload = {
-        travelId: Number(id),
-        requestType: 'GoAndGo',
-        weight: kilos,
-        paymentMethodId: cardData.paymentMethodId,
-      };
-
-      const response = await createRequestToTravel(payload);
-      setBookOpen(false);
-
-      // Show success message
-      showAlert(
-        t('pages.announceDetail.alerts.bookingSuccess'),
-        t('pages.announceDetail.alerts.bookingCreated', { id: response.id }),
-        'success'
-      );
-
-      // Reset kilos
-      setKilos(0);
-      setHasTouchedKilosInput(false);
-
-      // Optionally refresh the listing to update available weight
-      const updatedListing = await getAnnounceByIdAndType(id, type);
-      if (updatedListing) {
-        setListing(updatedListing);
-      }
-    } catch (error: any) {
-      console.error('Booking error:', error);
-      const errorMessage = error?.message || t('pages.announceDetail.alerts.defaultError');
-      // Ne pas fermer le dialog en cas d'erreur pour que l'utilisateur puisse voir le message
-      // et réessayer
-      showAlert(t('pages.announceDetail.alerts.bookingError'), errorMessage, 'error');
-      // Propager l'erreur pour que BookingDialog puisse l'afficher
-      throw error;
-    }
+    const payload: CreateRequestToTravelPayload = {
+      travelId: Number(id),
+      requestType: 'GoAndGo',
+      weight: kilos,
+      paymentMethodId: cardData.paymentMethodId,
+    };
+    await createRequestToTravel(payload);
+    setBookOpen(false);
+    setKilos(0);
+    setHasTouchedKilosInput(false);
   };
 
   return (
@@ -1298,6 +1236,7 @@ export default function AnnounceDetail() {
                 {type === 'travel' ? (
                   <button
                     onClick={() => {
+                      if (bookingDisabled) return;
                       if (!isLoggedIn) {
                         openRegister();
                         return;
@@ -1310,36 +1249,26 @@ export default function AnnounceDetail() {
 
                       setBookOpen(true);
                     }}
-                    disabled={
-                      isOwnAnnounce ||
-                      isPastTravelDate ||
-                      !pricingData ||
-                      kilos > (availableWeight || 0) ||
-                      hasInvalidKilosForSingleTraveler
-                    }
+                    disabled={bookingDisabled}
                     className={`mt-6 w-full rounded-lg px-4 py-4 text-sm font-semibold transition-colors duration-200 cursor-pointer ${
-                      isOwnAnnounce
-                        ? 'bg-gray-400 text-gray-200 cursor-not-allowed'
-                        : isPastTravelDate
-                          ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                          : !pricingData ||
-                              kilos > (availableWeight || 0) ||
-                              hasInvalidKilosForSingleTraveler
-                            ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                            : 'bg-blue-600 text-white hover'
+                      bookingDisabled
+                        ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                        : 'bg-blue-600 text-white hover'
                     }`}
                   >
                     {isOwnAnnounce
                       ? t('pages.announceDetail.booking.ownAnnounce')
                       : isPastTravelDate
                         ? t('pages.announceDetail.booking.pastTravel')
+                        : travelUnavailable
+                          ? t('pages.announceDetail.booking.unavailableTravel')
                         : kilos > (availableWeight || 0)
                           ? t('pages.announceDetail.booking.lowWeight')
                           : hasInvalidKilosForSingleTraveler
                             ? t('pages.announceDetail.booking.exactKilosRequired', {
                                 weight: availableWeight,
                               })
-                            : `Payer ${total.toFixed(2)} ${currencySymbol}`}
+                            : t('dialogs.booking.payCta', { amount: total.toFixed(2), currency: currencySymbol })}
                   </button>
                 ) : (
                   !isOwnAnnounce && (
@@ -1384,7 +1313,7 @@ export default function AnnounceDetail() {
       />
       {/* Booking Dialog */}
       <BookingDialog
-        open={bookOpen}
+        open={bookOpen && !bookingDisabled}
         onClose={() => setBookOpen(false)}
         amount={total}
         currencySymbol={currencySymbol}

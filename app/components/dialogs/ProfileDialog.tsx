@@ -10,6 +10,9 @@ import {
 import { useAuth } from '~/hooks/useAuth';
 import { updatePhone } from '~/services/authService';
 import { useTranslation } from 'react-i18next';
+import { getRequests } from '~/services/requestService';
+import { getLocalizedApiMessage } from '~/utils/apiError';
+import { getProfilePasswordError, getProfilePasswordIssues } from '~/utils/profilePassword';
 
 interface ProfileDialogProps {
   open: boolean;
@@ -50,11 +53,29 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
   const [profileImage, setProfileImage] = useState<string | null>(user?.profilePictureUrl || null);
   const [profileImageFile, setProfileImageFile] = useState<File | null>(null);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [hasActiveTransactions] = useState(false); // Simulate active transactions
+  const [deletionCheck, setDeletionCheck] = useState<'checking' | 'clear' | 'blocked' | 'unavailable'>('checking');
+  const [deletionCheckAttempt, setDeletionCheckAttempt] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const passwordIssues = getProfilePasswordIssues(passwordData.newPassword);
+
+  useEffect(() => {
+    if (!open || activeTab !== 'account' || !user?.id) return;
+    let cancelled = false;
+    setShowDeleteConfirm(false);
+    setDeletionCheck('checking');
+    void Promise.all([
+      getRequests(1, 1, 'TO_CONFIRM', { throwOnError: true }),
+      getRequests(1, 1, 'AWAITING_DELIVER', { throwOnError: true }),
+    ]).then((groups) => {
+      if (!cancelled) setDeletionCheck(groups.some((group) => group.items.length > 0) ? 'blocked' : 'clear');
+    }).catch(() => {
+      if (!cancelled) setDeletionCheck('unavailable');
+    });
+    return () => { cancelled = true; };
+  }, [open, activeTab, user?.id, deletionCheckAttempt]);
 
   // Update form data when user data changes or dialog opens
   useEffect(() => {
@@ -103,6 +124,7 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
   };
 
   const handlePasswordChange = (field: string, value: string) => {
+    setError(null);
     setPasswordData((prev) => ({
       ...prev,
       [field]: value,
@@ -373,6 +395,8 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
+                  if (submitting || !passwordData.currentPassword || passwordIssues.length ||
+                      passwordData.newPassword !== passwordData.confirmPassword) return;
                   setSubmitting(true);
                   setError(null);
                   setSuccess(null);
@@ -392,8 +416,10 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
                     setTimeout(() => {
                       setSuccess(null);
                     }, 4000);
-                  } catch (err: any) {
-                    setError(err.message || t('profile.dialog.passwordUpdateError'));
+                  } catch (err) {
+                    const reason = getProfilePasswordError(err);
+                    setError(reason ? t(`profile.dialog.${reason}`) :
+                      getLocalizedApiMessage(err) || t('profile.dialog.passwordUpdateError'));
                   } finally {
                     setSubmitting(false);
                   }
@@ -401,7 +427,7 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
                 className="space-y-6"
               >
                 {error && (
-                  <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+                  <div role="alert" className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
                     {error}
                   </div>
                 )}
@@ -448,6 +474,8 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
                         type={showPasswords.new ? 'text' : 'password'}
                         placeholder={t('profile.dialog.newPasswordPlaceholder')}
                         value={passwordData.newPassword}
+                        aria-describedby="profile-password-rules"
+                        aria-invalid={!!passwordData.newPassword && passwordIssues.length > 0}
                         onChange={(e) => handlePasswordChange('newPassword', e.target.value)}
                         className="text-gray-500 w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus"
                       />
@@ -463,9 +491,20 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
                         )}
                       </button>
                     </div>
-                    <p className="text-xs text-gray-500 mt-1">
-                      {t('dialogs.register.validation.minLength')}
+                    <p id="profile-password-rules" className="text-xs text-gray-500 mt-1">
+                      {t('profile.dialog.passwordRules')}
                     </p>
+                    {!!passwordData.newPassword && passwordIssues.length > 0 && (
+                      <ul className="mt-1 text-xs text-red-700" aria-live="polite">
+                        {passwordIssues.map((issue) => (
+                          <li key={issue}>
+                            {t(issue === 'maxLength' || issue === 'firstCharacter'
+                              ? `profile.dialog.passwordValidation.${issue}`
+                              : `dialogs.register.validation.${issue}`)}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
 
                   {/* Confirm Password */}
@@ -494,6 +533,9 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
                       </button>
                     </div>
                   </div>
+                  {!!passwordData.confirmPassword && passwordData.newPassword !== passwordData.confirmPassword && (
+                    <p className="text-xs text-red-700">{t('dialogs.register.validation.notMatch')}</p>
+                  )}
                 </div>
 
                 {/* Submit Button */}
@@ -502,13 +544,13 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
                   disabled={
                     submitting ||
                     !passwordData.currentPassword ||
-                    !passwordData.newPassword ||
+                    passwordIssues.length > 0 ||
                     passwordData.newPassword !== passwordData.confirmPassword
                   }
                   className={`w-full py-3 rounded-lg font-medium transition-colors cursor-pointer ${
                     submitting ||
                     !passwordData.currentPassword ||
-                    !passwordData.newPassword ||
+                    passwordIssues.length > 0 ||
                     passwordData.newPassword !== passwordData.confirmPassword
                       ? 'bg-gray-300 cursor-not-allowed text-gray-500'
                       : 'bg-blue-600 text-white hover'
@@ -543,7 +585,7 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
                       <p className="text-sm text-red-700 mt-1">
                         {t('profile.dialog.deleteAccount.description')}
                       </p>
-                      {hasActiveTransactions && (
+                      {deletionCheck === 'blocked' && (
                         <p className="text-sm text-red-700 mt-2 font-medium">
                           {t('profile.dialog.deleteAccount.activeTransactionsWarning')}
                         </p>
@@ -555,11 +597,13 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
                 {!showDeleteConfirm ? (
                   <button
                     onClick={() => setShowDeleteConfirm(true)}
-                    disabled={hasActiveTransactions}
+                    disabled={deletionCheck !== 'clear'}
                     className="w-full bg-red-600 text-white py-3 rounded-lg font-medium hover transition-colors disabled cursor-pointer disabled:cursor-not-allowed"
                   >
-                    {hasActiveTransactions
+                    {deletionCheck === 'blocked'
                       ? t('profile.dialog.deleteAccount.impossibleWithActiveTransactions')
+                      : deletionCheck === 'checking'
+                        ? t('profile.dialog.deleteAccount.checking')
                       : t('profile.dialog.deleteAccount.cta')}
                   </button>
                 ) : (
@@ -591,7 +635,7 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
                               window.location.href = '/';
                             }, 2000);
                           } catch (err: any) {
-                            setError(err.message || t('profile.dialog.deleteAccount.error'));
+                            setError(getLocalizedApiMessage(err) || t('profile.dialog.deleteAccount.error'));
                           } finally {
                             setSubmitting(false);
                           }
@@ -608,6 +652,15 @@ export default function ProfileDialog({ open, onClose }: ProfileDialogProps) {
                           : t('profile.dialog.deleteAccount.confirmCta')}
                       </button>
                     </div>
+                  </div>
+                )}
+                {deletionCheck === 'unavailable' && (
+                  <div role="alert" className="text-sm text-gray-700">
+                    <p>{t('profile.dialog.deleteAccount.checkFailed')}</p>
+                    <button type="button" className="text-blue-700 underline"
+                      onClick={() => setDeletionCheckAttempt((attempt) => attempt + 1)}>
+                      {t('profile.dialog.deleteAccount.retryCheck')}
+                    </button>
                   </div>
                 )}
 

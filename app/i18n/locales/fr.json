@@ -1,4 +1,294 @@
 {
+  "apiErrors": {
+    "REVIEW_ALREADY_EXISTS": "Vous avez déjà laissé un avis pour cette réservation.",
+    "REVIEW_NOT_FOUND": "Avis introuvable.",
+    "REVIEW_UNAUTHORIZED": "Vous n'êtes pas autorisé à effectuer cette action sur cet avis.",
+    "REVIEW_EDIT_TIME_EXPIRED": "Le délai de 24 h pour modifier votre avis est dépassé.",
+    "REVIEW_MODERATOR_CANNOT_EDIT_RATING": "Un modérateur ne peut pas modifier la note d'un avis.",
+    "REVIEW_INVALID_FILTER_COMBINATION": "Ces filtres d'avis ne peuvent pas être combinés.",
+    "REQUEST_NOT_FOUND": "Réservation introuvable.",
+    "REQUEST_NOT_COMPLETED": "Cette réservation n'est pas encore terminée.",
+    "REQUEST_NOT_LINKED": "Vous ne pouvez pas effectuer cette action sur cette réservation.",
+    "REQUEST_UNAUTHORIZED": "Vous n'êtes pas autorisé à effectuer cette action sur cette réservation.",
+    "REQUEST_ALREADY_ACCEPTED": "Cette réservation a déjà été acceptée.",
+    "REQUEST_CANNOT_BE_ACCEPTED": "Cette réservation ne peut plus être acceptée.",
+    "REQUEST_CANNOT_BE_REJECTED": "Cette réservation est déjà acceptée ou en cours : elle ne peut plus être refusée. Annulez votre annonce pour rembourser les réservations liées.",
+    "REQUEST_IN_ACCEPTED_OR_NEGOCIATING_STATUS": "Vous ne pouvez pas supprimer votre compte tant qu'une réservation est en cours.",
+    "REQUEST_STATUS_NOT_FOUND": "Statut de réservation introuvable. Veuillez réessayer plus tard.",
+    "REQUEST_NOT_IN_ACCEPTED_STATUS": "Cette action n'est possible que pour une réservation acceptée.",
+    "REQUEST_PARTIAL_REQUEST_NOT_ALLOWED": "Ce voyage doit être réservé pour la totalité des kilos proposés.",
+    "REQUEST_ALREADY_AUTOMATICALLY_ACCEPTED": "Cette réservation instantanée a déjà été acceptée automatiquement.",
+    "REQUEST_OWN_TRAVEL": "Vous ne pouvez pas réserver votre propre voyage.",
+    "REQUEST_NOT_AWAITING_PAYMENT": "Cette réservation n'est pas en attente de paiement.",
+    "REQUEST_NOT_PROOF_DEADLINE_MISSED": "Le délai du selfie n'est pas dépassé pour cette réservation.",
+    "REQUEST_NOT_CANCELLATION_DISPUTED": "L'annulation de cette réservation ne fait pas l'objet d'un litige.",
+    "REQUEST_ALREADY_RESOLVED": "Ce litige a déjà été résolu par notre équipe.",
+    "USER_NOT_VERIFIED": "Votre compte n'est pas vérifié. Vérifiez votre identité pour continuer.",
+    "USER_NOT_FOUND": "Utilisateur introuvable.",
+    "USER_NOT_AUTHORIZED": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "USER_NOT_COMPLETED": "Complétez votre profil pour continuer.",
+    "USER_NOT_LINKED": "Votre compte n'est pas associé à cet élément.",
+    "USER_UNAUTHORIZED": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "USER_PROFILE_NAME_LOCKED_AFTER_VERIFICATION": "Le nom et le prénom ne peuvent plus être modifiés après la vérification d'identité.",
+    "USER_PROFILE_PHONE_LOCKED_AFTER_VERIFICATION": "Le numéro de téléphone ne peut plus être modifié après la vérification d'identité.",
+    "KYC_VALID_PHONE_REQUIRED": "Ajoutez un numéro de téléphone valide à votre profil avant de vérifier votre identité.",
+    "KYC_UNDER_REVIEW": "Votre vérification d'identité est en cours d'examen. Vous serez informé du résultat.",
+    "AUTH_INVALID_CREDENTIALS": "Identifiants incorrects ou compte inexistant.",
+    "AUTH_INVALID_CREDENTIALS_OR_ACCOUNT_NOT_EXISTS": "Identifiants incorrects ou compte inexistant.",
+    "AUTH_ACCOUNT_NOT_VERIFIED": "Votre compte n'est pas encore vérifié.",
+    "AUTH_ACCOUNT_SUSPENDED": "Votre compte est suspendu. Contactez le support.",
+    "AUTH_ACCOUNT_ALREADY_EXISTS": "Cet e-mail ou ce numéro de téléphone est déjà utilisé.",
+    "AUTH_ACCOUNT_NOT_AUTHORIZED": "Votre compte n'est pas autorisé à effectuer cette action.",
+    "AUTH_ACCOUNT_NOT_FOUND": "Aucun compte trouvé.",
+    "AUTH_TOKEN_EXPIRED": "Votre session a expiré. Veuillez vous reconnecter.",
+    "AUTH_TOKEN_INVALID": "Votre session n'est plus valide. Veuillez vous reconnecter.",
+    "AUTH_TOKEN_NOT_AUTHORIZED": "Votre session ne permet pas cette action. Veuillez vous reconnecter.",
+    "AUTH_INVALID_REFRESH_TOKEN": "Votre session n'est plus valide. Veuillez vous reconnecter.",
+    "AUTH_INVALID_TOKEN_TYPE": "Votre session n'est plus valide. Veuillez vous reconnecter.",
+    "AUTH_THROTTLE": "Trop de tentatives. Veuillez réessayer dans 1 minute.",
+    "AUTH_INVALID_VERIFICATION_CODE": "Code de vérification invalide ou expiré.",
+    "AUTH_INVALID_EMAIL_VERIFICATION_CODE": "Le code de vérification de l'e-mail est incorrect.",
+    "ACCOUNT_ALREADY_DELETED": "Ce compte est déjà supprimé.",
+    "ACCOUNT_DELETION_EMAIL_MISMATCH": "L'e-mail de confirmation ne correspond pas à celui de votre compte.",
+    "ACCOUNT_DELETION_PENDING_CANCELLATION": "Vous ne pouvez pas supprimer votre compte tant qu'une annulation est en attente de confirmation.",
+    "ACCOUNT_DELETION_CANCELLATION_DISPUTED": "Vous ne pouvez pas supprimer votre compte tant qu'une annulation est en litige.",
+    "ACCOUNT_DELETION_PENDING_PAYOUTS": "Vous ne pouvez pas supprimer votre compte tant que des paiements ou virements sont en attente.",
+    "TRAVEL_NOT_FOUND": "Voyage introuvable.",
+    "TRAVEL_NOT_COMPLETED": "Ce voyage n'est pas encore terminé.",
+    "TRAVEL_NOT_LINKED": "Ce voyage n'est pas associé à cette réservation.",
+    "TRAVEL_UNAUTHORIZED": "Vous ne pouvez modifier ou annuler que vos propres voyages.",
+    "TRAVEL_ALREADY_EXISTS": "Vous avez déjà publié une annonce active pour ce vol ou ce trajet à cette date.",
+    "TRAVEL_CANNOT_BE_UPDATED": "Ce voyage ne peut plus être modifié.",
+    "TRAVEL_CANNOT_BE_DELETED": "Ce voyage ne peut pas être annulé ou l'est déjà.",
+    "TRAVEL_ALREADY_CANCELLED": "Ce voyage est déjà annulé.",
+    "TRAVEL_NOT_ACTIVE": "Ce voyage n'est plus disponible.",
+    "TRAVEL_DATE_PASSED": "Ce voyage est déjà parti, il ne peut plus être réservé.",
+    "ALERT_NOT_FOUND": "Alerte introuvable ou déjà supprimée.",
+    "INSUFFICIENT_WEIGHT_AVAILABLE": "Il n'y a pas assez de kilos disponibles pour ce voyage.",
+    "INSUFFICIENT_WEIGHT_AVAILABLE_IN_TRAVEL": "Il n'y a pas assez de kilos disponibles pour ce voyage.",
+    "DEMAND_NOT_FOUND": "Demande de voyage introuvable.",
+    "DEMAND_NOT_COMPLETED": "Cette demande de voyage n'est pas encore terminée.",
+    "DEMAND_NOT_LINKED": "Cette demande de voyage n'est pas associée à cette réservation.",
+    "DEMAND_UNAUTHORIZED": "Vous ne pouvez modifier ou annuler que vos propres demandes de voyage.",
+    "DEMAND_ALREADY_EXISTS": "Vous avez déjà publié une demande de voyage active pour ce vol ou ce trajet à cette date.",
+    "DEMAND_CANNOT_BE_UPDATED": "Cette demande de voyage ne peut plus être modifiée.",
+    "DEMAND_CANNOT_BE_DELETED": "Cette demande de voyage ne peut pas être annulée.",
+    "DEMAND_ALREADY_CANCELLED": "Cette demande de voyage est déjà annulée.",
+    "BOOKMARK_ALREADY_EXISTS": "Cette annonce est déjà dans vos favoris.",
+    "BOOKMARK_OWN_TRAVEL": "Vous ne pouvez pas ajouter votre propre voyage à vos favoris.",
+    "BOOKMARK_OWN_DEMAND": "Vous ne pouvez pas ajouter votre propre demande de voyage à vos favoris.",
+    "BOOKMARK_INACTIVE_TRAVEL": "Ce voyage n'est plus actif, il ne peut pas être ajouté aux favoris.",
+    "BOOKMARK_INACTIVE_DEMAND": "Cette demande de voyage n'est plus active, elle ne peut pas être ajoutée aux favoris.",
+    "BOOKMARK_TRAVEL_ID_REQUIRED": "Aucun voyage sélectionné.",
+    "BOOKMARK_DEMAND_ID_REQUIRED": "Aucune demande de voyage sélectionnée.",
+    "SUPPORT_REQUEST_NOT_FOUND": "Demande de support introuvable.",
+    "SUPPORT_REQUEST_UNAUTHORIZED": "Vous ne pouvez accéder qu'à vos propres demandes de support.",
+    "SUPPORT_REQUEST_ALREADY_CLOSED": "Cette demande de support est déjà clôturée.",
+    "SUPPORT_REQUEST_CANNOT_RESPOND": "Vous ne pouvez pas répondre à cette demande de support.",
+    "SUPPORT_OPERATOR_REQUIRED": "Cette action est réservée à l'équipe support.",
+    "SUPPORT_LOG_NOT_FOUND": "Message de support introuvable.",
+    "PLATFORM_PRICING_NOT_FOUND": "Tarif introuvable.",
+    "PLATFORM_PRICING_OVERLAP": "Cette tranche tarifaire en chevauche une autre.",
+    "PLATFORM_PRICING_INVALID_RANGE": "Tranche tarifaire invalide.",
+    "PLATFORM_PRICING_TIER_NOT_FOUND": "Aucun tarif ne correspond à ce montant.",
+    "AIRPORT_NOT_FOUND": "Aéroport introuvable.",
+    "AIRPORT_ALREADY_EXISTS": "Cet aéroport existe déjà.",
+    "AIRLINE_NOT_FOUND": "Compagnie aérienne introuvable.",
+    "VALIDATION_ERROR": "Certaines informations sont invalides. Vérifiez votre saisie.",
+    "INTERNAL_ERROR": "Une erreur est survenue. Veuillez réessayer plus tard.",
+    "FAILED_TO_UPLOAD_FILES": "Impossible d'envoyer les fichiers. Vérifiez leur format (JPEG, PNG, WebP) et leur taille.",
+    "FILE_NOT_FOUND": "Fichier introuvable.",
+    "FILE_SIZE_EXCEEDED": "Le fichier est trop volumineux.",
+    "FILE_TYPE_NOT_ALLOWED": "Seules les images JPEG, PNG et WebP sont acceptées.",
+    "FILE_EMPTY_OR_CORRUPTED": "Le fichier est vide ou endommagé.",
+    "FILE_MISMATCHED_NUMBERS_OF_FILES_AND_PURPOSES": "Le nombre de fichiers envoyés est incorrect.",
+    "PAYMENT_CARD_DECLINED": "Votre carte a été refusée.",
+    "PAYMENT_INSUFFICIENT_FUNDS": "Votre carte ne dispose pas de fonds suffisants.",
+    "PAYMENT_CARD_EXPIRED": "Votre carte a expiré.",
+    "PAYMENT_INVALID_CARD": "Les informations de votre carte sont invalides.",
+    "PAYMENT_PROCESSING_FAILED": "Le paiement n'a pas pu être traité. Veuillez réessayer.",
+    "PAYMENT_REQUIRES_ACTION": "Votre banque exige une authentification 3D Secure qui n’a pas pu être lancée. Aucun paiement n’a été confirmé. Essayez une autre carte.",
+    "PAYMENT_INTENT_INVALID": "Ce paiement n'est pas valide. Veuillez recommencer.",
+    "PAYMENT_INTENT_ALREADY_USED": "Ce paiement a déjà été utilisé.",
+    "PAYMENT_NOT_COMPLETED": "Le paiement n'est pas finalisé.",
+    "MEETING_PROOF_REQUIRED": "Le selfie à 2 est requis avant de confirmer la réception.",
+    "MEETING_PROOF_ALREADY_EXISTS": "Le selfie a déjà été envoyé pour cette réservation.",
+    "MEETING_PROOF_UPLOAD_WINDOW_CLOSED": "Le délai pour envoyer le selfie est dépassé.",
+    "MEETING_PROOF_UPLOAD_TOO_EARLY": "Le selfie ne peut pas être envoyé avant la date du voyage.",
+    "MEETING_PROOF_NOT_FOUND": "Selfie introuvable.",
+    "SETTLE_ACTION_INVALID": "Cette action de règlement n'est pas valide.",
+    "MESSAGE_UNAUTHORIZED": "Vous n'êtes pas autorisé à envoyer ce message.",
+    "NOTIFICATION_UNAUTHORIZED": "Vous ne pouvez gérer que vos propres notifications.",
+    "NOTIFICATION_NOT_FOUND": "Notification introuvable.",
+    "BOOKMARK_NOT_FOUND": "Favori introuvable.",
+    "CURRENCY_ALREADY_EXISTS": "Cette devise existe déjà.",
+    "TRANSACTION_NOT_FOUND": "Transaction introuvable.",
+    "TRANSACTION_NOT_COMPLETED": "Transaction non finalisée.",
+    "TRANSACTION_NOT_LINKED": "Transaction non associée à votre compte.",
+    "TRANSACTION_UNAUTHORIZED": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "MESSAGE_NOT_FOUND": "Message introuvable.",
+    "MESSAGE_NOT_COMPLETED": "Message non finalisé.",
+    "MESSAGE_NOT_LINKED": "Message non associé à votre compte.",
+    "ROLE_NOT_FOUND": "Rôle introuvable.",
+    "ROLE_NOT_COMPLETED": "Rôle non finalisé.",
+    "ROLE_NOT_LINKED": "Rôle non associé à votre compte.",
+    "ROLE_UNAUTHORIZED": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "BOOKMARK_NOT_COMPLETED": "Favori non finalisé.",
+    "BOOKMARK_NOT_LINKED": "Favori non associé à votre compte.",
+    "BOOKMARK_UNAUTHORIZED": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "CURRENCY_NOT_FOUND": "Devise introuvable.",
+    "CURRENCY_NOT_COMPLETED": "Devise non finalisée.",
+    "CURRENCY_NOT_LINKED": "Devise non associée à votre compte.",
+    "CURRENCY_UNAUTHORIZED": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "QUOTE_NOT_FOUND": "Citation introuvable.",
+    "QUOTE_NOT_COMPLETED": "Citation non finalisée.",
+    "QUOTE_NOT_LINKED": "Citation non associée à votre compte.",
+    "QUOTE_UNAUTHORIZED": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "EMAIL_VERIFICATION_NOT_FOUND": "Vérification d'e-mail introuvable.",
+    "EMAIL_VERIFICATION_NOT_COMPLETED": "Vérification d'e-mail non finalisée.",
+    "EMAIL_VERIFICATION_NOT_LINKED": "Vérification d'e-mail non associée à votre compte.",
+    "EMAIL_VERIFICATION_UNAUTHORIZED": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "details": {
+      "cancellationPending": "La confirmation d'annulation est déjà en attente. Patientez jusqu'à la réponse du vendeur.",
+      "cancellationHandled": "Cette annulation a déjà été confirmée ou contestée.",
+      "cancellationNotPending": "Aucune annulation n'est en attente de confirmation.",
+      "requestCompleted": "Une réservation terminée ne peut plus être annulée.",
+      "requestSettled": "Cette réservation a déjà été traitée par notre équipe.",
+      "requestCancelled": "Cette réservation est déjà annulée.",
+      "requestRejected": "Cette réservation est déjà refusée.",
+      "completeTooEarly": "Vous ne pouvez pas confirmer la réception avant la date du voyage.",
+      "sameAirports": "Les aéroports de départ et d'arrivée doivent être différents.",
+      "datePast": "La date du voyage ne peut pas être dans le passé.",
+      "resetCode": "Code de réinitialisation invalide, expiré ou déjà utilisé.",
+      "emailUsed": "Cet e-mail est déjà utilisé.",
+      "phoneUsed": "Ce numéro de téléphone est déjà utilisé.",
+      "registrationDone": "Votre inscription est déjà finalisée.",
+      "phoneCode": "Code de vérification du téléphone invalide ou expiré.",
+      "paymentMethodRequired": "Un moyen de paiement est requis.",
+      "ownAnnouncement": "Vous ne pouvez pas envoyer un message à votre propre annonce.",
+      "weightAllocated": "Le poids total ne peut pas être inférieur aux kilos déjà réservés.",
+      "weightShared": "Ce voyage a déjà plusieurs réservations : les kilos doivent rester partagés.",
+      "weightLeft": "Il ne reste que {{value}} kg disponibles pour ce voyage."
+    }
+  },
+  "notificationTexts": {
+    "requestReceived": {
+      "title": "Nouvelle réservation reçue",
+      "message": "Un acheteur a envoyé une demande de réservation sur votre annonce."
+    },
+    "requestAcceptedByYou": {
+      "title": "Vous avez accepté une réservation",
+      "message": "Vous avez confirmé la réservation."
+    },
+    "requestAccepted": {
+      "title": "Réservation acceptée",
+      "message": "Votre réservation a été acceptée par le vendeur."
+    },
+    "requestCancelled": {
+      "title": "Réservation annulée",
+      "message": "Une de vos réservations a été annulée."
+    },
+    "requestRejected": {
+      "title": "Réservation refusée",
+      "message": "Votre réservation a été refusée par le vendeur."
+    },
+    "requestRejectedByYou": {
+      "title": "Vous avez refusé une réservation",
+      "message": "Vous avez refusé la demande de l'acheteur."
+    },
+    "requestCompleted": {
+      "title": "Réservation terminée",
+      "message": "Votre réservation est terminée."
+    },
+    "requestDelivered": {
+      "title": "Bagage remis",
+      "message": "Le bagage de votre réservation a été remis."
+    },
+    "travelCancelledBuyer": {
+      "title": "Voyage annulé",
+      "message": "Le voyageur a annulé son voyage. Votre réservation est annulée et le remboursement est en cours."
+    },
+    "travelCancelled": {
+      "title": "Voyage annulé",
+      "message": "Votre annonce de voyage a été annulée."
+    },
+    "reviewReceived": {
+      "title": "Nouvel avis reçu",
+      "message": "Vous avez reçu un nouvel avis."
+    },
+    "messageReceived": {
+      "title": "Nouveau message",
+      "message": "Vous avez un nouveau message concernant votre réservation."
+    },
+    "demandPublished": {
+      "title": "Demande de voyage publiée",
+      "message": "Votre demande de voyage est en ligne."
+    },
+    "travelPublished": {
+      "title": "Voyage publié",
+      "message": "Votre annonce de voyage est en ligne."
+    },
+    "demandMatched": {
+      "title": "Une demande correspond à votre alerte",
+      "message": "Une nouvelle demande de voyage correspond à votre alerte."
+    },
+    "travelMatched": {
+      "title": "Un voyage correspond à votre alerte",
+      "message": "Un nouveau voyage correspond à votre alerte."
+    },
+    "paymentReceived": {
+      "title": "Paiement reçu",
+      "message": "Vous avez reçu un paiement."
+    },
+    "paymentCompleted": {
+      "title": "Paiement effectué",
+      "message": "Votre paiement a été effectué."
+    },
+    "transactionCreated": {
+      "title": "Nouvelle transaction",
+      "message": "Une nouvelle transaction a été créée."
+    },
+    "accountVerified": {
+      "title": "Compte vérifié",
+      "message": "Votre compte a été vérifié."
+    },
+    "accountVerificationFailed": {
+      "title": "Échec de la vérification",
+      "message": "La vérification de votre compte a échoué."
+    },
+    "documentsReceived": {
+      "title": "Documents reçus",
+      "message": "Nous avons bien reçu vos documents de vérification."
+    },
+    "alertCreated": {
+      "title": "Alerte créée avec succès",
+      "message": "Votre alerte a été créée avec succès."
+    },
+    "cancellationRequired": {
+      "title": "Action requise : annulation",
+      "message": "Un acheteur demande une annulation après le voyage. Confirmez-la ou contestez-la."
+    },
+    "cancellationPending": {
+      "title": "Annulation envoyée",
+      "message": "En attente de la confirmation du vendeur."
+    },
+    "cancellationConfirmed": {
+      "title": "Annulation confirmée",
+      "message": "Votre annulation a été approuvée. Le remboursement est en cours."
+    },
+    "cancellationAutoApproved": {
+      "title": "Annulation approuvée automatiquement",
+      "message": "Le vendeur n'a pas répondu à temps. Votre remboursement est en cours."
+    },
+    "requestAutoCancelled": {
+      "title": "Réservation annulée automatiquement",
+      "message": "L'annulation a été approuvée faute de réponse. L'acheteur est en cours de remboursement."
+    },
+    "cancellationDisputed": {
+      "title": "Annulation contestée",
+      "message": "L'annulation a été contestée. Notre équipe va l'examiner."
+    }
+  },
   "announcements": {
     "alertCreated": "Alerte créée avec succès",
     "card": {
@@ -645,7 +935,7 @@
       "reservations": "Mes Réservations",
       "travelerTools": "Outils voyageurs",
       "travels": "Mes Voyages",
-      "wishes": "Mes demandes de Voyage"
+      "wishes": "Mes Demandes de Voyage"
     },
     "downloadApp": "Téléchargez l'appli +",
     "downloadAppButton": "Télécharger l'appli",
@@ -730,7 +1020,7 @@
       "searchFlight": "Vol",
       "searchFrom": "Départ",
       "searchTo": "Arrivée",
-      "subtitle": "Faites VOYAGER vos excédents de bagages par d'autres voyageurs sur le même vol que vous, pour la même destination",
+      "subtitle": "Faites voyager vos excédents de bagages par d'autres voyageurs sur le même vol que vous, pour la même destination",
       "title": "Emportez autant de bagages que vous le désirez avec GoHappyGo lors de votre voyage",
       "titlePart1": "Emportez autant de bagages que vous le désirez avec",
       "titlePart2": "lors de votre voyage",
@@ -930,6 +1220,7 @@
         "oversizeWeight": "Le poids demandé ({{kilos}}kg) dépasse la capacité disponible ({{available}}kg).",
         "ownAnnounce": "Votre voyage",
         "pastTravel": "Voyage déjà effectué",
+        "unavailableTravel": "Ce voyage n’est plus disponible à la réservation",
         "pricing": {
           "axaOffered": "Offert !",
           "axaTitle": "Assurance Protection Juridique Internationale",
@@ -1242,7 +1533,7 @@
           "items": [
             "Création du compte",
             "Vérification de l'identité obligatoire",
-            "Publication d'une annonce/souhait de voyage"
+            "Publication d'une annonce/demande de voyage"
           ],
           "description": "Tout commence par un profil vérifié et un trajet partagé. Vos données sont traitées de manière strictement confidentielle."
         },
@@ -1561,7 +1852,7 @@
       "confirmReservation": "Confirmer la reservation",
       "contact": "Contacter {{name}}",
       "confirmReception": "Confirmer la reception",
-      "decline": "Decliner",
+      "decline": "Refuser",
       "dispute": "Contester l'annulation",
       "edit": "Modifier",
       "findSpace": "Je souhaite trouver un espace bagage",
@@ -1592,7 +1883,11 @@
         "cta": "Supprimer mon compte",
         "description": "Cette action est irréversible. Toutes vos données seront définitivement supprimées.",
         "error": "Erreur lors de la suppression du compte",
-        "impossibleWithActiveTransactions": "Suppression impossible (transactions en cours)",
+        "impossibleWithActiveTransactions": "Suppression impossible (réservations en cours)",
+        "activeTransactionsWarning": "Terminez ou annulez vos réservations en cours avant de supprimer votre compte.",
+        "checking": "Vérification des réservations…",
+        "checkFailed": "Impossible de vérifier vos réservations. Réessayez avant de supprimer votre compte.",
+        "retryCheck": "Relancer la vérification",
         "submitting": "Suppression en cours...",
         "success": "Compte supprimé avec succès!",
         "title": "Suppression du compte"
@@ -1605,6 +1900,13 @@
       "newPasswordPlaceholder": "Entrez votre nouveau mot de passe",
       "passwordUpdate": "Mettre à jour le mot de passe",
       "passwordUpdateError": "Erreur lors du changement de mot de passe",
+      "passwordRules": "De 8 à 32 caractères, avec au moins une majuscule, une minuscule et un chiffre.",
+      "currentPasswordIncorrect": "Le mot de passe actuel est incorrect.",
+      "passwordMustDiffer": "Choisissez un mot de passe différent du mot de passe actuel.",
+      "passwordValidation": {
+        "maxLength": "32 caractères au maximum",
+        "firstCharacter": "Commencez par une lettre, un chiffre ou l’un de ces caractères : @ $ ! % * ? &"
+      },
       "passwordUpdateSuccess": "Mot de passe modifié avec succès!",
       "passwordUpdating": "Mise à jour en cours...",
       "phoneImmutable": "Votre identité est vérifiée : le numéro de téléphone ne peut plus être modifié.",
@@ -1657,12 +1959,16 @@
         }
       },
       "cancelReservationTitle": "Annuler la réservation ?",
+      "declineReservationTitle": "Refuser la demande de réservation ?",
+      "declineReservationBody": "La demande sera refusée et ne sera pas confirmée.",
+      "keepRequest": "Conserver la demande",
       "cancelTravelBody": "Êtes-vous sûr de vouloir annuler ce voyage ?",
       "cancelTravelTitle": "Annuler le voyage",
       "confirmCancel": "Oui, annuler",
       "connectionLost": "Connexion perdue. Tentative de reconnexion...",
       "conversationsDesc": "Vos conversations avec les voyageurs apparaîtront ici",
       "errorAccept": "Erreur lors de l'acceptation de la demande",
+      "errorDecline": "Impossible de refuser la demande de réservation.",
       "errorCancel": "Erreur lors de l'annulation de la réservation",
       "errorComplete": "Erreur lors de la finalisation de la demande",
       "errorConfirmCancel": "Erreur lors de la confirmation de l'annulation",
@@ -1744,7 +2050,7 @@
       "payments": "Porte-monnaie",
       "reservations": "Mes Réservations",
       "reviews": "Mes Avis",
-      "travelRequests": "Mes demandes de Voyage",
+      "travelRequests": "Mes Demandes de Voyage",
       "travels": "Mes Voyages"
     },
     "stats": {

@@ -2,6 +2,7 @@ import axios from "axios";
 import type { InternalAxiosRequestConfig } from "axios";
 import { getCookie, setCookie, deleteCookie } from "~/utils/cookies";
 import { useAuthStore } from "~/store/auth";
+import { localizeApiError } from "~/utils/apiError";
 
 declare module "axios" {
     export interface AxiosRequestConfig {
@@ -67,6 +68,7 @@ api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 api.interceptors.response.use(
     (response) => response,
     async (error) => {
+        localizeApiError(error);
         const originalRequest = error.config;
 
         // If error is not 401 or request already retried, reject
@@ -126,6 +128,7 @@ api.interceptors.response.use(
             return api(originalRequest);
         } catch (refreshError) {
             // Refresh failed, clear auth and reject all queued requests
+            localizeApiError(refreshError);
             handleSessionExpired();
             
             processQueue(refreshError, null);

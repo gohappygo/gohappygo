@@ -76,7 +76,8 @@ export const createRequestToTravel = async (
 export const getRequests = async (
   page = 1,
   limit = 12,
-  status?: string
+  status?: string,
+  options?: { throwOnError?: boolean }
 ): Promise<PaginatedRequests> => {
   try {
     const response = await api.get('/request', {
@@ -89,6 +90,7 @@ export const getRequests = async (
     return response.data;
   } catch (error) {
     console.error('Error fetching requests:', error);
+    if (options?.throwOnError) throw error;
     return {
       items: [],
       meta: {

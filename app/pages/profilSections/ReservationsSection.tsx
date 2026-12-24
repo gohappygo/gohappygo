@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router';
 import { io, type Socket } from 'socket.io-client';
 import { useAuth } from '~/hooks/useAuth';
 import { useAuthStore } from '~/store/auth';
+import { getLocalizedApiMessage } from '~/utils/apiError';
 import ActionCard from '~/components/cards/ActionCard';
 import ConfirmCancelDialog from '~/components/dialogs/ConfirmCancelDialog';
 import ReviewDialog from '~/components/dialogs/ReviewDialog';
@@ -57,6 +58,8 @@ export const ReservationsSection = ({
   const userId = searchParams.get('user');
   const reservationTabParam = searchParams.get('reservationTab');
   const { user: currentUser } = useAuth();
+  const isDecliningRequest = requestToCancel?.currentStatus?.status === 'NEGOTIATING' &&
+    !!currentUser && String(requestToCancel.requester?.id ?? requestToCancel.requesterId) !== currentUser.id;
   const token = useAuthStore((state) => state.token);
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
 
@@ -193,7 +196,8 @@ export const ReservationsSection = ({
       await fetchAllTabRequests();
     } catch (error) {
       console.error('Error accepting request:', error);
-      setErrorMessage(t('profile.messages.errorAccept'));
+      setErrorMessage(getLocalizedApiMessage(error) || t('profile.messages.errorAccept'));
+      await fetchAllTabRequests(false);
     } finally {
       setActionLoadingKey(null);
     }
@@ -223,7 +227,8 @@ export const ReservationsSection = ({
       setCancelConfirmOpen(false);
     } catch (error) {
       console.error('Error canceling request:', error);
-      setErrorMessage(t('profile.messages.errorCancel'));
+      setErrorMessage(getLocalizedApiMessage(error) ||
+        t(isDecliningRequest ? 'profile.messages.errorDecline' : 'profile.messages.errorCancel'));
     } finally {
       setActionLoadingKey(null);
     }
@@ -644,10 +649,10 @@ export const ReservationsSection = ({
           setRequestToCancel(null);
         }}
         onConfirm={handleCancelRequest}
-        title={t('profile.messages.cancelReservationTitle')}
-        message={t('profile.messages.cancelReservationBody')}
-        confirmText={t('profile.messages.cancelReservationConfirm')}
-        cancelText={t('profile.messages.keepReservation')}
+        title={t(isDecliningRequest ? 'profile.messages.declineReservationTitle' : 'profile.messages.cancelReservationTitle')}
+        message={t(isDecliningRequest ? 'profile.messages.declineReservationBody' : 'profile.messages.cancelReservationBody')}
+        confirmText={t(isDecliningRequest ? 'profile.actions.decline' : 'profile.messages.cancelReservationConfirm')}
+        cancelText={t(isDecliningRequest ? 'profile.messages.keepRequest' : 'profile.messages.keepReservation')}
         type="danger"
         isSubmitting={!!requestToCancel && isActionLoading(requestToCancel.id, 'cancel')}
       />
